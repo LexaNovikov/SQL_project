@@ -20,6 +20,19 @@ class DBManager:
             dbname=os.getenv("DB_NAME"),
             password=os.getenv("DB_PASSWORD"),
         )
+        with self.conn as conn:
+            with conn.cursor() as cur:
+                cur.execute("""
+                DROP TABLE planes;
+                DROP TABLE countries;
+                CREATE TABLE planes (
+                id SERIAL PRIMARY KEY,
+                callsign VARCHAR,
+                velocity FLOAT,
+                country VARCHAR);
+                CREATE TABLE countries (
+                name VARCHAR);
+                """)
 
     def fill_bd(self):
         """Метод заполнения базы данных"""
