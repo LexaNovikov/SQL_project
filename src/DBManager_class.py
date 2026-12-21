@@ -29,23 +29,30 @@ class DBManager:
                 TRUNCATE TABLE planes;
                 """)
                 cur.execute("""
+                TRUNCATE TABLE countries;
+                """)
+                for name in ("Germany", "Switzerland", "Russia", "Japan", "China"):
+                    cur.execute("""
+                    INSERT INTO countries (name)
+                    VALUES (%s);
+                    """, (name,))
+                cur.execute("""
                 SELECT name FROM countries;
                 """)
-                countries = cur.fetchall()[0]
+                countries = cur.fetchall()
                 for country in countries:
-                    for plane in AeroplanesAPI(country).get_aeroplanes():
+                    for plane in AeroplanesAPI(country[0]).get_aeroplanes():
                         cur.execute(
                             """
                         INSERT INTO planes (callsign, velocity, country)
                         VALUES (%s, %s, %s)
                         """,
-                            (plane.callsign, plane.velocity, country),
+                            (plane.callsign, plane.velocity, country[0]),
                         )
                 return
 
     def get_countries_and_aeroplanes_count(self):
         """Метод подсчета самолетов по странам"""
-        self.fill_bd()
         with self.conn as conn:
             with conn.cursor() as cur:
                 cur.execute("""
@@ -57,7 +64,6 @@ class DBManager:
 
     def get_all_aeroplanes(self):
         """Метод получения всех самолетов в воздушных пространствах выбранных стран"""
-        self.fill_bd()
         with self.conn as conn:
             with conn.cursor() as cur:
                 cur.execute("""
@@ -67,7 +73,6 @@ class DBManager:
 
     def get_avg_speed(self):
         """Метод получения средней скорости всех самолетов в воздушных пространствах выбранных стран"""
-        self.fill_bd()
         with self.conn as conn:
             with conn.cursor() as cur:
                 cur.execute("""
@@ -80,7 +85,6 @@ class DBManager:
 
     def get_aeroplanes_with_higher_speed(self):
         """Метод получения самолетов со скоростью больше средней скорости в воздушных пространствах выбранных стран"""
-        self.fill_bd()
         avg = self.get_avg_speed()
         with self.conn as conn:
             with conn.cursor() as cur:
@@ -94,7 +98,6 @@ class DBManager:
 
     def get_aeroplanes_with_keyword(self, keyword):
         """Метод получения самолетов с ключевым словом в позывном в воздушных пространствах выбранных стран"""
-        self.fill_bd()
         with self.conn as conn:
             with conn.cursor() as cur:
                 cur.execute(
