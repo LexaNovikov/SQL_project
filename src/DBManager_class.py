@@ -41,10 +41,7 @@ class DBManager:
         with self.conn as conn:
             with conn.cursor() as cur:
                 cur.execute("""
-                TRUNCATE TABLE planes;
-                """)
-                cur.execute("""
-                TRUNCATE TABLE countries;
+                TRUNCATE TABLE planes, countries;
                 """)
                 for name in ("Germany", "Switzerland", "Russia", "Japan", "China"):
                     cur.execute("""

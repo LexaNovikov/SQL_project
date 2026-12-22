@@ -5,7 +5,7 @@ def get_countries_and_aeroplanes_count(countries_and_planes):
 def get_all_aeroplanes(planes):
     for plane_id, callsign, velocity, country in planes:
         print(f"id: {plane_id}, "
-              f"Позывной: {callsign.strip()}, "
+              f"Позывной: {(callsign or "Неизвестен").strip()}, "
               f"Скорость: {velocity}, "
               f"Находится в воздушном пространстве страны {country}")
 def main():
