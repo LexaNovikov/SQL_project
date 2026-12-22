@@ -23,15 +23,17 @@ class DBManager:
         with self.conn as conn:
             with conn.cursor() as cur:
                 cur.execute("""
-                DROP TABLE planes;
-                DROP TABLE countries;
-                CREATE TABLE planes (
-                id SERIAL PRIMARY KEY,
-                callsign VARCHAR,
-                velocity FLOAT,
-                country VARCHAR);
-                CREATE TABLE countries (
-                name VARCHAR);
+                    DROP TABLE IF EXISTS planes;
+                    DROP TABLE IF EXISTS countries;
+                    CREATE TABLE countries (
+                        name VARCHAR PRIMARY KEY
+                    );
+                    CREATE TABLE planes (
+                        id SERIAL PRIMARY KEY,
+                        callsign VARCHAR,
+                        velocity FLOAT,
+                        country VARCHAR REFERENCES countries(name)
+                    );
                 """)
 
     def fill_bd(self):
